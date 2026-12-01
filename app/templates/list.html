@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Contacts{% endblock %}
+
+{% block content %}
+
+<div class="contacts-page">
+
+    <div class="contacts-header">
+        <div>
+            <h1>Contact Management</h1>
+        </div>
+        <a href="{{ url_for('create_page') }}" class="create-btn">
+            Create Contact
+        </a>
+    </div>
+
+    <div class="contacts-card">
+
+        <div class="search-container">
+            <input
+                type="text"
+                id="search"
+                placeholder="Search by name, address, birthday or phone..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="table-container">
+            <table class="contacts-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Birthday</th>
+                        <th>Phone Number</th>
+                        <th class="action-column">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="contactTable">
+                    {% for contact in contacts %}
+                    <tr class="contact-item">
+                        <td class="contact-name">{{ contact.name }}</td>
+                        <td>{{ contact.address }}</td>
+                        <td>{{ contact.birthday }}</td>
+                        <td>{{ contact.phone_number }}</td>
+
+                        <td class="actions">
+                            <a
+                                href="{{ url_for('update_page', id=contact.id) }}"
+                                class="edit-btn"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                href="{{ url_for('delete_page', id=contact.id) }}"
+                                class="list-delete-btn"
+                            >
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            No contacts found. Create your first contact!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <p id="noResults" class="empty-state" style="display: none;">
+                No matching contacts found.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

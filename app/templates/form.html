@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if contact %}
+        Update Contact
+    {% else %}
+        Create Contact
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="contact-form-page">
+    <div class="contact-form-card">
+
+        <div class="form-header">
+            <h1>
+                {% if contact %}
+                    Update Contact
+                {% else %}
+                    Create Contact
+                {% endif %}
+            </h1>
+        </div>
+
+        {% if contact %}
+        <form action="/api/update/{{ contact.id }}" method="post">
+        {% else %}
+        <form action="/api/create" method="post">
+        {% endif %}
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter full name"
+                    value="{{ contact.name if contact else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    placeholder="Enter address"
+                    value="{{ contact.address if contact else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="birthday">Birthday</label>
+                <input
+                    type="date"
+                    id="birthday"
+                    name="birthday"
+                    value="{{ contact.birthday.strftime('%Y-%m-%d') if contact else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="phone_number">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone_number"
+                    name="phone_number"
+                    placeholder="Enter phone number"
+                    value="{{ contact.phone_number if contact else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-actions">
+                <a href="/" class="cancel-btn">Cancel</a>
+                <button type="submit" class="save-btn">
+                    {% if contact %}
+                        Save Changes
+                    {% else %}
+                        Create Contact
+                    {% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+
