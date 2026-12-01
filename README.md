@@ -1,6 +1,6 @@
 # Contact Management System
 
-A system where users can crate, edit, delete, and search contacts. The system is deployed on Google Cloud Services. The following resources were used.
+A system where users can create, edit, delete, and search for contacts. The system is deployed on Google Cloud Services. The following Google Cloud resources were used.
 
 * Artifact Registry
 * Secret Manager 
@@ -21,7 +21,7 @@ gcloud builds submit --tag region-docker.pkg.dev/project-id/image-repo/image-nam
 
 ## Environment Variables
 
-The following enviroment variables are requird for the project to run properly.
+The following environment variables are requird for the project to run properly.
 
 | Variable | Description | 
 | --- | --- |
