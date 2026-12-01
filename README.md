@@ -21,10 +21,10 @@ gcloud builds submit --tag region-docker.pkg.dev/project-id/project-repo/image-n
 
 ## Environment Variables
 
-The following enviroment variables are requird for the project to run properly. 
+The following enviroment variables are requird for the project to run properly:
 
 | Variable | Description | 
-| :--- | :--- | :--- | :--- |
+| --- | --- |
 | `INSTANCE_CONNECTION_NAME` | Configuration for the PostgreSQL database in Cloud SQL | 
 | `DB_NAME` | The name of the database | 
 | `DB_USER` | The owner of the database | 
